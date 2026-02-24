@@ -1,0 +1,38 @@
+name: Exercice 02
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        dotnet-version: ["8.x", "10.x"]
+    
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v6
+
+      - name: Installation de Dotnet
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ matrix.dotnet-version }}
+
+      - name: Téléchargement des dépendances
+        run: dotnet restore
+
+      - name: Compilation du projet
+        run: dotnet build --no-restore
+        
+      - name: Publication du projet
+        run: dotnet publish --no-build --output ./publish/ --configuration Debug
+
+      - name: Mise en ligne de l'artéfact (publication)
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-result-${{ matrix.dotnet-version }}
+          path: ./publish/

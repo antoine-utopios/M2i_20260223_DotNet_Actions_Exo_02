@@ -1,0 +1,6 @@
+@M2i_20260223_DotNet_Actions_Exo_02.WebAPI_HostAddress = http://localhost:5032
+
+GET {{M2i_20260223_DotNet_Actions_Exo_02.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
